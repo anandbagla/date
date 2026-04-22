@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TODAY 🥁💕</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Caveat:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#FF6B6B;
+  --tangerine:#FF8E53;
+  --sunflower:#FFC947;
+  --mint:#4ECDC4;
+  --sky:#45B7D1;
+  --violet:#7C5CFC;
+  --rose:#FF4081;
+  --cream:#FFFDF7;
+  --paper:#FFF8EE;
+  --ink:#1A1A2E;
+  --ink-soft:#555;
+  --glass:rgba(255,255,255,.85);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Bricolage Grotesque',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--sunflower);color:var(--ink)}
+
+/* ═══ CONFETTI RAIN ═══ */
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.conf{
+  position:absolute;width:8px;height:8px;
+  border-radius:1px;opacity:0;
+  animation:confFall linear infinite;
+}
+@keyframes confFall{
+  0%{opacity:0;transform:translateY(-10vh) rotate(0deg)}
+  10%{opacity:.8}
+  90%{opacity:.4}
+  100%{opacity:0;transform:translateY(110vh) rotate(720deg)}
+}
+
+/* ═══ GRADIENT BG ═══ */
+.bg-gradient{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 20%,rgba(255,107,107,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 30%,rgba(78,205,196,.06) 0%,transparent 40%),
+    radial-gradient(ellipse at 50% 80%,rgba(124,92,252,.05) 0%,transparent 45%),
+    var(--cream);
+  pointer-events:none;
+}
+
+.page{position:relative;z-index:1;max-width:650px;margin:0 auto;padding:2rem 1.5rem}
+
+/* ═══ HERO: TODAY ═══ */
+.hero{
+  text-align:center;
+  padding:6vh 0 3rem;
+  position:relative;
+}
+.hero-confetti-text{
+  font-family:'Space Mono',monospace;
+  font-size:.6rem;font-weight:700;
+  letter-spacing:.35em;text-transform:uppercase;
+  color:var(--violet);
+  margin-bottom:1.5rem;
+  animation:fadeIn .6s ease .2s both;
+}
+.hero-today{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(5rem,20vw,12rem);
+  font-weight:800;
+  line-height:.85;
+  letter-spacing:-.04em;
+  background:linear-gradient(135deg,var(--coral) 0%,var(--tangerine) 25%,var(--sunflower) 50%,var(--mint) 75%,var(--sky) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:fadeIn .8s ease .4s both;
+  position:relative;
+}
+.hero-today::after{
+  content:'🥁';
+  position:absolute;
+  top:-.5rem;right:-.5rem;
+  font-size:2.5rem;
+  -webkit-text-fill-color:initial;
+  animation:drumSpin 4s ease-in-out infinite;
+}
+@keyframes drumSpin{
+  0%,100%{transform:rotate(-5deg) scale(1)}
+  25%{transform:rotate(10deg) scale(1.1)}
+  50%{transform:rotate(-8deg) scale(1)}
+  75%{transform:rotate(12deg) scale(1.05)}
+}
+.hero-sub{
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.4rem,4vw,2rem);
+  color:var(--ink-soft);
+  margin-top:.8rem;
+  animation:fadeIn .6s ease .6s both;
+}
+.hero-sub .pop{color:var(--rose);font-weight:700}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ═══ ROUTE CARD: AGRA → SATURDAY ═══ */
+.route-card{
+  background:white;
+  border:2.5px solid var(--ink);
+  border-radius:16px;
+  overflow:hidden;
+  margin:2rem 0;
+  box-shadow:6px 6px 0 var(--ink);
+  animation:fadeIn .8s ease .8s both;
+}
+.route-header{
+  background:var(--ink);color:white;
+  padding:1rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.route-header-left{
+  font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.route-header-right{
+  font-family:'Space Mono',monospace;font-size:.65rem;color:var(--sunflower);
+}
+.route-body{padding:2rem 1.5rem}
+.route-stops{
+  display:flex;align-items:center;justify-content:center;
+  gap:1rem;flex-wrap:wrap;
+  margin-bottom:1.5rem;
+}
+.route-place{text-align:center}
+.route-place-icon{font-size:2.5rem;margin-bottom:.3rem;display:block}
+.route-place-name{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;
+  color:var(--ink);
+}
+.route-place-tag{
+  font-family:'Caveat',cursive;font-size:.9rem;color:var(--ink-soft);
+}
+.route-arrow{
+  font-size:1.5rem;
+  color:var(--coral);
+  animation:arrowPulse 1.5s ease-in-out infinite;
+}
+@keyframes arrowPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.route-msg{
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:1.15rem;
+  color:var(--ink-soft);
+  padding-top:1rem;
+  border-top:2px dashed rgba(0,0,0,.08);
+}
+.route-msg .hl{color:var(--rose);font-weight:600}
+
+/* ═══ DRUM DISPATCH ═══ */
+.dispatch{
+  background:linear-gradient(135deg,var(--mint) 0%,var(--sky) 100%);
+  border-radius:20px;
+  padding:2rem;
+  margin:2rem 0;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  animation:fadeIn .8s ease 1s both;
+}
+.dispatch::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.dispatch-drum{
+  font-size:4rem;
+  margin-bottom:.8rem;
+  animation:drumBig 3s ease-in-out infinite;
+  cursor:pointer;
+  position:relative;z-index:1;
+  display:inline-block;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.dispatch-drum:hover{transform:scale(1.25) rotate(-15deg)!important}
+@keyframes drumBig{
+  0%,100%{transform:scale(1) rotate(0)}
+  30%{transform:scale(1.05) rotate(3deg)}
+  60%{transform:scale(1) rotate(-3deg)}
+}
+.dispatch-title{
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  color:white;position:relative;z-index:1;margin-bottom:.5rem;
+}
+.dispatch-msg{
+  font-family:'Caveat',cursive;font-size:1.2rem;
+  color:rgba(255,255,255,.9);position:relative;z-index:1;
+  line-height:1.6;max-width:380px;margin:0 auto;
+}
+.dispatch-msg b{color:white}
+
+/* ═══ MOMENT CARDS ═══ */
+.moments{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin:2rem 0;
+  animation:fadeIn .8s ease 1.2s both;
+}
+.moment{
+  background:white;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  padding:1.3rem;
+  text-align:center;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  cursor:default;
+}
+.moment:hover{
+  transform:translateY(-4px) rotate(-1deg);
+  box-shadow:5px 7px 0 var(--ink);
+}
+.moment:nth-child(2):hover{transform:translateY(-4px) rotate(1deg)}
+.moment:nth-child(3):hover{transform:translateY(-4px) rotate(1.5deg)}
+.moment-emoji{font-size:2.2rem;display:block;margin-bottom:.4rem}
+.moment-title{
+  font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;
+  color:var(--ink);margin-bottom:.2rem;
+}
+.moment-note{
+  font-family:'Caveat',cursive;font-size:.95rem;color:var(--ink-soft);line-height:1.3;
+}
+
+/* ═══ MARQUEE ═══ */
+.marquee-wrap{
+  overflow:hidden;
+  margin:2rem -1.5rem;
+  padding:1rem 0;
+  border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  animation:fadeIn .6s ease 1.4s both;
+}
+.marquee{
+  display:flex;gap:2rem;
+  animation:marqueeScroll 20s linear infinite;
+  white-space:nowrap;
+}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  color:var(--ink);flex-shrink:0;
+  display:flex;align-items:center;gap:.5rem;
+}
+.marquee-item .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--coral);flex-shrink:0;
+}
+
+/* ═══ FINAL MESSAGE ═══ */
+.finale{
+  text-align:center;
+  padding:3rem 0 5rem;
+  animation:fadeIn .8s ease 1.6s both;
+}
+.finale-drum{
+  font-size:3rem;margin-bottom:1rem;
+  display:inline-block;
+  animation:drumSpin 4s ease-in-out infinite;
+}
+.finale-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.8rem,5vw,2.5rem);
+  font-weight:800;color:var(--ink);
+  margin-bottom:1rem;
+}
+.finale-title .gradient{
+  background:linear-gradient(90deg,var(--coral),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.finale-msg{
+  font-family:'Caveat',cursive;
+  font-size:1.35rem;
+  color:var(--ink-soft);
+  line-height:1.6;
+  max-width:420px;
+  margin:0 auto 1.5rem;
+}
+.finale-msg .rose{color:var(--rose);font-weight:600}
+.finale-name{
+  font-family:'Caveat',cursive;font-size:1.2rem;
+  color:var(--coral);
+}
+.finale-hearts{
+  margin-top:.8rem;font-size:1.5rem;
+  animation:heartBeat 1.8s ease-in-out infinite;
+}
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.15)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.1)}
+}
+
+/* ═══ READY BUTTON ═══ */
+.ready-btn{
+  display:inline-block;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;
+  background:var(--ink);color:white;
+  border:none;border-radius:50px;
+  padding:14px 40px;
+  cursor:pointer;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:4px 4px 0 var(--coral);
+  margin-top:1.5rem;
+}
+.ready-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:6px 7px 0 var(--coral);
+  background:var(--rose);
+}
+.ready-btn:active{transform:translateY(0);box-shadow:2px 2px 0 var(--coral)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:500px){
+  .moments{grid-template-columns:1fr}
+  .route-stops{flex-direction:column}
+  .route-arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="confetti-layer" id="confettiLayer"></div>
+<div class="bg-gradient"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-confetti-text">🎉 Saturday Has Arrived 🎉</div>
+    <h1 class="hero-today">TODAY</h1>
+    <p class="hero-sub">
+      It's here, <span class="pop">Nandini</span>.<br>
+      The drum is on its way.
+    </p>
+  </div>
+
+  <!-- ROUTE: AGRA → HER -->
+  <div class="route-card">
+    <div class="route-header">
+      <div class="route-header-left">🥁 Drum Express — Live Tracking</div>
+      <div class="route-header-right">SAT · APR 2026</div>
+    </div>
+    <div class="route-body">
+      <div class="route-stops">
+        <div class="route-place">
+          <span class="route-place-icon">🕌</span>
+          <div class="route-place-name">Agra</div>
+          <div class="route-place-tag">where the drum slept last night</div>
+        </div>
+        <div class="route-arrow">→→→</div>
+        <div class="route-place">
+          <span class="route-place-icon">🥁</span>
+          <div class="route-place-name">In Transit</div>
+          <div class="route-place-tag">drum is vibrating the whole way</div>
+        </div>
+        <div class="route-arrow">→→→</div>
+        <div class="route-place">
+          <span class="route-place-icon">🌸</span>
+          <div class="route-place-name">Nandini</div>
+          <div class="route-place-tag">final destination (always)</div>
+        </div>
+      </div>
+      <div class="route-msg">
+        Left Agra this morning. The Taj Mahal asked where I was going.<br>
+        I said <span class="hl">"somewhere better"</span> 😏
+      </div>
+    </div>
+  </div>
+
+  <!-- DRUM DISPATCH -->
+  <div class="dispatch">
+    <div class="dispatch-drum" id="dispatchDrum" onclick="drumTap()">🥁</div>
+    <div class="dispatch-title">Drum Status: EN ROUTE 🚗</div>
+    <p class="dispatch-msg">
+      The drum has been <b>polished</b>, the butterflies are <b>loaded</b>,<br>
+      and the boy inside? He hasn't stopped smiling since he woke up.<br><br>
+      Please handle with care when you carry me today 💕<br>
+      <b>I'm extra fragile when I'm this excited.</b>
+    </p>
+  </div>
+
+  <!-- MOMENT CARDS -->
+  <div class="moments">
+    <div class="moment">
+      <span class="moment-emoji">🌅</span>
+      <div class="moment-title">Woke Up Early</div>
+      <div class="moment-note">couldn't sleep. too excited. is that cute or pathetic? (both)</div>
+    </div>
+    <div class="moment">
+      <span class="moment-emoji">👔</span>
+      <div class="moment-title">Got Ready</div>
+      <div class="moment-note">final outfit: the one I think you'd like seeing me in</div>
+    </div>
+    <div class="moment">
+      <span class="moment-emoji">🥁</span>
+      <div class="moment-title">Drum: Packed</div>
+      <div class="moment-note">extra cozy inside. room for two if you ever wanna join 😏</div>
+    </div>
+    <div class="moment">
+      <span class="moment-emoji">🦋</span>
+      <div class="moment-title">Butterflies: Max</div>
+      <div class="moment-note">they started the moment I thought about seeing you today</div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee">
+      <span class="marquee-item"><span class="dot"></span>TODAY IS THE DAY</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--mint)"></span>AGRA → NANDINI</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--violet)"></span>DRUM IN TRANSIT 🥁</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--sunflower)"></span>SATURDAY ACTIVATED</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--rose)"></span>BUTTERFLIES: ∞</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--sky)"></span>ETA: VERY SOON</span>
+      <span class="marquee-item"><span class="dot"></span>HANDLE WITH CARE 💕</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--mint)"></span>CARRY ME GENTLY</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item"><span class="dot"></span>TODAY IS THE DAY</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--mint)"></span>AGRA → NANDINI</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--violet)"></span>DRUM IN TRANSIT 🥁</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--sunflower)"></span>SATURDAY ACTIVATED</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--rose)"></span>BUTTERFLIES: ∞</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--sky)"></span>ETA: VERY SOON</span>
+      <span class="marquee-item"><span class="dot"></span>HANDLE WITH CARE 💕</span>
+      <span class="marquee-item"><span class="dot" style="background:var(--mint)"></span>CARRY ME GENTLY</span>
+    </div>
+  </div>
+
+  <!-- FINALE -->
+  <div class="finale">
+    <div class="finale-drum">🥁</div>
+    <h2 class="finale-title">Our <span class="gradient">Saturday</span> Is Here</h2>
+    <p class="finale-msg">
+      I drove all the way from Agra for this.<br>
+      For a <span class="rose">whole day</span> with you.<br><br>
+      The drum left home today — because home is<br>
+      wherever <span class="rose">you're carrying me</span>.<br><br>
+      See you in a bit, Nandini. 🌸
+    </p>
+    <div class="finale-name">— Anand (reporting from inside the drum)</div>
+    <div class="finale-hearts">💕🥁💕</div>
+    <button class="ready-btn" onclick="celebrate()">I'M READY! LET'S GO 🎉</button>
+  </div>
+
+</div>
+
+<script>
+/* Confetti */
+const confLayer=document.getElementById('confettiLayer');
+const confColors=['#FF6B6B','#FF8E53','#FFC947','#4ECDC4','#45B7D1','#7C5CFC','#FF4081','#FFB6C1'];
+function spawnConf(){
+  const c=document.createElement('div');
+  c.className='conf';
+  const col=confColors[Math.floor(Math.random()*confColors.length)];
+  const size=5+Math.random()*8;
+  const shapes=['50%','2px','0'];
+  const br=shapes[Math.floor(Math.random()*shapes.length)];
+  c.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size*(.5+Math.random()*.8)}px;background:${col};border-radius:${br};animation-duration:${8+Math.random()*10}s;animation-delay:${Math.random()*4}s`;
+  confLayer.appendChild(c);
+  setTimeout(()=>c.remove(),20000);
+}
+for(let i=0;i<15;i++)setTimeout(()=>spawnConf(),i*200);
+setInterval(spawnConf,1500);
+
+/* Drum tap */
+const drumMsgs=["WE'RE HERE!!","Agra who?? I only know Nandini","the drum is BUZZING","are we there yet 🥺","*excited drumroll*","carry me NOW","today today today!","I can see you from here 👀"];
+let dIdx=0;
+function drumTap(){
+  const d=document.getElementById('dispatchDrum');
+  d.style.transform='scale(1.3) rotate(-20deg)';
+  setTimeout(()=>d.style.transform='',400);
+  dIdx=(dIdx+1)%drumMsgs.length;
+  const pop=document.createElement('div');
+  pop.textContent=drumMsgs[dIdx];
+  pop.style.cssText=`position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Syne,sans-serif;font-size:1.5rem;font-weight:800;color:var(--rose);z-index:999;pointer-events:none;animation:fadeIn .4s ease both;`;
+  document.body.appendChild(pop);
+  setTimeout(()=>{pop.style.opacity='0';pop.style.transition='opacity .4s'},800);
+  setTimeout(()=>pop.remove(),1300);
+  for(let i=0;i<8;i++)spawnConf();
+}
+
+/* Celebrate button */
+function celebrate(){
+  for(let w=0;w<5;w++){
+    setTimeout(()=>{
+      for(let i=0;i<20;i++)spawnConf();
+    },w*300);
+  }
+  const msg=document.createElement('div');
+  msg.textContent='SATURDAY IS OURS 💕🥁🌸';
+  msg.style.cssText=`position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Syne,sans-serif;font-size:clamp(1.5rem,5vw,2.5rem);font-weight:800;color:var(--rose);z-index:999;pointer-events:none;text-align:center;animation:fadeIn .6s ease both;text-shadow:0 0 40px rgba(255,64,129,.3)`;
+  document.body.appendChild(msg);
+  setTimeout(()=>{msg.style.opacity='0';msg.style.transition='opacity .8s'},2500);
+  setTimeout(()=>msg.remove(),3500);
+}
+</script>
+</body>
+</html>
